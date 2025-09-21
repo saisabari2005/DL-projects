@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Sabarinath | Aspiring AI Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --secondary: #1a1a1a;
+            --accent: #3498db;
+            --text: #ecf0f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui;
+        }
+
+        body {
+            background: var(--secondary);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Gradient Animated Header */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #1a1a1a, #2c3e50);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(46, 204, 113, 0.1));
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textFloat 3s ease-in-out infinite;
+        }
+
+        /* 3D Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            perspective: 1000px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transform-style: preserve-3d;
+            transition: transform 0.5s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: rotateY(10deg) rotateX(10deg) translateZ(20px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Holographic Skill Chips */
+        .skill-chip {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            margin: 0.5rem;
+            border-radius: 25px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-chip::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2));
+            transform: rotate(45deg);
+        }
+
+        /* Neural Network Animation */
+        .neural-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background-image: url('data:image/svg+xml,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M%random% %random% L%random% %random% L%random% %random% Z" fill="%23${Math.floor(Math.random()*16777215).toString(16)}"/></svg>');
+            animation: neuralFlow 20s infinite;
+        }
+
+        /* Interactive Contact Form */
+        .contact-form {
+            display: grid;
+            gap: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-input {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            padding: 1rem;
+            color: var(--text);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        /* Quantum Animation Effects */
+        @keyframes quantumPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .quantum-animate {
+            animation: quantumPulse 3s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="neural-bg"></div>
+    
+    <nav class="container">
+        <div style="display: flex; justify-content: space-between; padding: 2rem 0;">
+            <h2 class="quantum-animate">SAI SABARINATH</h2>
+            <div style="display: flex; gap: 2rem;">
+                <a href="#about" style="color: var(--text); text-decoration: none;">About</a>
+                <a href="#projects" style="color: var(--text); text-decoration: none;">Projects</a>
+                <a href="#contact" style="color: var(--text); text-decoration: none;">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Transforming Ideas<br>Into Digital Reality</h1>
+            <p style="margin-bottom: 2rem;">ML | AI Enthusiast</p>
+            <button style="background: var(--primary); border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer;">View My Work →</button>
+        </div>
+    </section>
+
+    <section class="container" id="projects">
+        <h2 style="margin-bottom: 3rem;">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>AI-Powered Analytics Platform</h3>
+                <p>Real-time business intelligence solution with machine learning integration</p>
+            </div>
+            <div class="project-card">
+                <h3>Blockchain Supply Chain</h3>
+                <p>Decentralized logistics management system using Hyperledger</p>
+            </div>
+            <div class="project-card">
+                <h3>Quantum Computing Interface</h3>
+                <p>Frontend for quantum algorithm simulation and visualization</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="skills">
+        <h2 style="margin-bottom: 2rem;">Technical Arsenal</h2>
+        <div>
+            <span class="skill-chip">React 18</span>
+            <span class="skill-chip">TensorFlow</span>
+            <span class="skill-chip">Node.js</span>
+            <span class="skill-chip">GraphQL</span>
+            <span class="skill-chip">AWS Certified</span>
+            <span class="skill-chip">Solidity</span>
+        </div>
+    </section>
+
+    <section class="container" id="contact">
+        <h2 style="margin-bottom: 3rem; text-align: center;">Let's Connect</h2>
+        <form class="contact-form">
+            <input type="text" class="form-input" placeholder="Name">
+            <input type="email" class="form-input" placeholder="Email">
+            <textarea class="form-input" rows="5" placeholder="Message"></textarea>
+            <button type="submit" style="background: var(--accent); padding: 1rem; border: none; border-radius: 8px; cursor: pointer;">Send Quantum Message</button>
+        </form>
+    </section>
+
+    <script>
+        // Animated Neural Background
+        function generateNeuralPattern() {
+            const neuralBG = document.querySelector('.neural-bg');
+            setInterval(() => {
+                neuralBG.style.backgroundImage = `url('data:image/svg+xml,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M${Math.random()*200} ${Math.random()*200} L${Math.random()*200} ${Math.random()*200} L${Math.random()*200} ${Math.random()*200} Z" fill="%23${Math.floor(Math.random()*16777215).toString(16)}"/></svg>')`;
+            }, 1000);
+        }
+
+        // 3D Card Interaction
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.transform = `rotateY(${(x - rect.width/2)/10}deg) rotateX(${-(y - rect.height/2)/10}deg) translateZ(20px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'none';
+            });
+        });
+
+        // Quantum Entanglement Scroll Effect
+        window.addEventListener('scroll', () => {
+            document.documentElement.style.setProperty('--scroll', window.pageYOffset / 
+                (document.documentElement.scrollHeight - window.innerHeight));
+        });
+
+        // Initialize
+        generateNeuralPattern();
+    </script>
+</body>
+</html>
